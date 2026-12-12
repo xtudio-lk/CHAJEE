@@ -47,4 +47,4 @@ The repo is set up as a Cloudflare Worker with static assets (`wrangler.jsonc`).
 - Build command: `npm run build:preview` (review build: banner, placeholders, noindex). Switch to `STATIC_EXPORT=1 NEXT_PUBLIC_SITE_MODE=public npx next build` only when the site is approved for launch.
 - Deploy command: `npx wrangler deploy` (serves `./out`)
 - Node version comes from `.node-version` (22).
-- Until chajee.lk points here, set build variable `NEXT_PUBLIC_SITE_URL` to the workers.dev address so link previews (og:image) load.
+- The review build uses https://chajee.idlesfinx.workers.dev as its site URL (link previews, canonical). The public build defaults to https://www.chajee.lk.
