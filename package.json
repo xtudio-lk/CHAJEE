@@ -1,0 +1,30 @@
+{
+  "name": "chajee-web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "build:preview": "STATIC_EXPORT=1 NEXT_PUBLIC_SITE_MODE=preview next build",
+    "build:artifact": "STATIC_EXPORT=1 NEXT_PUBLIC_SITE_MODE=preview NEXT_PUBLIC_PLAIN_LINKS=1 PREVIEW_BASE_PATH=/__CHJBASE__ next build && python3 -I scripts/prep_artifact.py out",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.3.1",
+    "@fontsource-variable/manrope": "5.3.2",
+    "lucide-react": "1.90.0",
+    "motion": "15.0.2",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "tailwindcss": "4.3.5",
+    "typescript": "~5.9.3"
+  }
+}

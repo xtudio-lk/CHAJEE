@@ -1,0 +1,282 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/* CHAJEE design tokens                                                */
+/* ------------------------------------------------------------------ */
+@theme {
+  --color-ink: #0b0b0b;
+  --color-ink-2: #111111;
+  --color-surface: #151515;
+  --color-card: #1c1c1c;
+  --color-line: #2a2a2a;
+  --color-brand: #ffd600;
+  --color-brand-deep: #e6c000;
+  --color-paper: #ffffff;
+  --color-paper-2: #f5f5f5;
+  --color-body: #d4d4d4;
+  --color-muted: #b5b5b5;
+  --color-ink-soft: #3d3d3d;
+
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 24px;
+  --radius-btn: 14px;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* fluid type scale (mobile → desktop) */
+  --text-hero: clamp(2.6rem, 1.6rem + 4.6vw, 5.6rem);
+  --text-h2: clamp(2rem, 1.35rem + 2.6vw, 3.6rem);
+  --text-h3: clamp(1.25rem, 1.1rem + 0.5vw, 1.65rem);
+  --text-lead: clamp(1.05rem, 0.98rem + 0.3vw, 1.2rem);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-body);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  color: var(--color-paper);
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--color-brand);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.on-light :focus-visible,
+.on-brand :focus-visible {
+  outline-color: var(--color-ink);
+}
+
+/* ------------------------------------------------------------------ */
+/* Layout helpers                                                      */
+/* ------------------------------------------------------------------ */
+@utility container-x {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 20px;
+  @media (width >= 640px) {
+    padding-inline: 32px;
+  }
+  @media (width >= 1024px) {
+    padding-inline: 48px;
+  }
+}
+
+@utility section-y {
+  padding-block: 72px;
+  @media (width >= 1024px) {
+    padding-block: 128px;
+  }
+}
+
+@utility text-hero {
+  font-size: var(--text-hero);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+@utility text-h2 {
+  font-size: var(--text-h2);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+@utility text-h3 {
+  font-size: var(--text-h3);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+@utility text-lead {
+  font-size: var(--text-lead);
+  line-height: 1.55;
+}
+
+/* subtle white → light grey text gradient for selected headings */
+@utility text-sheen {
+  background: linear-gradient(180deg, #ffffff 30%, #bdbdbd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* faint grid texture used behind charts */
+@utility grid-fade {
+  background-image: linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, black 35%, transparent 75%);
+}
+
+/* ------------------------------------------------------------------ */
+/* Motion — content is always visible without JS                       */
+/* ------------------------------------------------------------------ */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 700ms var(--ease-out-soft),
+    transform 700ms var(--ease-out-soft);
+  transition-delay: var(--d, 0ms);
+}
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes pulse-dot {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.anim-rise {
+  animation: rise 800ms var(--ease-out-soft) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* accordions using <details> */
+details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* form controls */
+.field {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 12px;
+  border: 1px solid var(--color-line);
+  background: var(--color-ink-2);
+  color: var(--color-paper);
+  padding: 12px 14px;
+  font-size: 16px;
+  transition: border-color 180ms;
+}
+.field::placeholder {
+  color: #8a8a8a;
+}
+.field:hover {
+  border-color: #3a3a3a;
+}
+.field:focus-visible {
+  outline: none;
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 3px rgb(255 214 0 / 0.18);
+}
+.field[aria-invalid="true"] {
+  border-color: #ff6b5b;
+}
+select.field {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23b5b5b5' stroke-width='2'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 40px;
+}
+
+/* never let a grid cell or fieldset widen the page */
+.grid > *,
+fieldset {
+  min-width: 0;
+}
