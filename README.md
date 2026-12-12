@@ -39,3 +39,12 @@ These files are shaped like the future CMS tables (Phase 02).
 ## Phase 01 limits
 
 No payments, uploads, emails, calendar reservations or database writes happen. Checkout, booking and quote forms validate and show demo confirmations (stored in `sessionStorage` only).
+
+## Deploy to Cloudflare Pages
+
+Connect this repo in Cloudflare (Workers & Pages → Create → Pages → Connect to Git) with:
+
+- Framework preset: None
+- Build command: `npm run build:preview` (review build: banner, placeholders, noindex). Use `STATIC_EXPORT=1 NEXT_PUBLIC_SITE_MODE=public npx next build` only when the site is approved for launch.
+- Build output directory: `out`
+- Node version comes from `.node-version` (22).
