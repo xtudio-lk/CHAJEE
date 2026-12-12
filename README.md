@@ -40,11 +40,10 @@ These files are shaped like the future CMS tables (Phase 02).
 
 No payments, uploads, emails, calendar reservations or database writes happen. Checkout, booking and quote forms validate and show demo confirmations (stored in `sessionStorage` only).
 
-## Deploy to Cloudflare Pages
+## Deploy to Cloudflare
 
-Connect this repo in Cloudflare (Workers & Pages → Create → Pages → Connect to Git) with:
+The repo is set up as a Cloudflare Worker with static assets (`wrangler.jsonc`).
 
-- Framework preset: None
-- Build command: `npm run build:preview` (review build: banner, placeholders, noindex). Use `STATIC_EXPORT=1 NEXT_PUBLIC_SITE_MODE=public npx next build` only when the site is approved for launch.
-- Build output directory: `out`
+- Build command: `npm run build:preview` (review build: banner, placeholders, noindex). Switch to `STATIC_EXPORT=1 NEXT_PUBLIC_SITE_MODE=public npx next build` only when the site is approved for launch.
+- Deploy command: `npx wrangler deploy` (serves `./out`)
 - Node version comes from `.node-version` (22).
