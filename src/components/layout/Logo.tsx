@@ -1,21 +1,21 @@
 import Link from "@/lib/AppLink";
 import { cn } from "@/lib/cn";
+import wordmark from "@/assets/brand/chajee-wordmark.png";
+import withTagline from "@/assets/brand/chajee-logo-tagline.png";
 
-/**
- * Typographic wordmark used until the official CHAJEE logo file is supplied.
- * Replace the inner markup with the approved SVG logo.
- */
-export function Logo({ className, tone = "light" }: { className?: string; tone?: "light" | "dark" }) {
+/** Official CHAJEE wordmark (white letters, yellow bars), supplied by the client. For dark backgrounds. */
+export function Logo({ className, tagline = false }: { className?: string; tagline?: boolean }) {
+  const img = tagline ? withTagline : wordmark;
   return (
-    <Link href="/" aria-label="CHAJEE home" className={cn("inline-flex items-center gap-2", className)}>
-      <span aria-hidden className="grid size-8 place-items-center rounded-[9px] bg-brand">
-        <svg viewBox="0 0 20 20" className="size-[18px]" fill="none" stroke="#0b0b0b" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M3.5 14.5 8 9.5l3 3 5.5-7" />
-        </svg>
-      </span>
-      <span className={cn("font-display text-[1.3rem] font-extrabold tracking-[-0.04em]", tone === "light" ? "text-paper" : "text-ink")}>
-        CHAJEE
-      </span>
+    <Link href="/" aria-label="CHAJEE home" className={cn("inline-flex items-center", className)}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={img.src}
+        width={img.width}
+        height={img.height}
+        alt="CHAJEE"
+        className={cn("w-auto", tagline ? "h-[46px] sm:h-[52px]" : "h-[22px] sm:h-[26px]")}
+      />
     </Link>
   );
 }

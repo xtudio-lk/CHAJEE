@@ -35,8 +35,9 @@ def fix_html(s, depth):
             if path.endswith("/"):
                 path += "index.html"
         return rel + path + rest
-    pat = re.compile(re.escape(TOK) + r'''((?:/[^"'\\\s)<>,]*)?)''')
+    pat = re.compile(r"(?<![\w.])" + re.escape(TOK) + r'''((?:/[^"'\\\s)<>,]*)?)''')
     # Flight data (self.__next_f) keeps the token; the boot script swaps in the real base at runtime.
+    s = re.sub(r"(https?://[^\"'\s/]+)" + re.escape(TOK), r"\1", s)  # absolute URLs (og:image, canonical) keep the real site root
     parts = re.split(r"(<script>[^<]*?__next_f.*?</script>)", s, flags=re.S)
     s = "".join(x if i % 2 else pat.sub(rep, x) for i, x in enumerate(parts))
     s = s.replace("/_next/", "/nx/")

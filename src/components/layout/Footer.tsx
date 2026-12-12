@@ -31,7 +31,7 @@ export function Footer() {
     <footer className="border-t border-line bg-ink" data-no-pill>
       <div className="container-x grid grid-cols-2 gap-x-6 gap-y-12 py-16 md:grid-cols-12 lg:py-20">
         <div className="col-span-2 md:col-span-5 lg:col-span-4">
-          <Logo />
+          <Logo tagline />
           <p className="mt-5 max-w-[34ch] text-[15px] leading-relaxed text-muted">{business.description}</p>
           {business.social.length > 0 && (
             <ul className="mt-6 flex gap-3">
