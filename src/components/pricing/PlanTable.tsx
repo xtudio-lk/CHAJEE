@@ -46,7 +46,7 @@ export function PlanTable({ plan, tone = "dark" }: { plan: MonthlyKey; tone?: "d
             <tr key={r.label} className={cn("border-b last:border-0", light ? "border-ink/10" : "border-line")}>
               <th scope="row" className={cn("px-4 py-3.5 font-medium sm:px-5", light ? "text-ink-soft" : "text-muted")}>{r.label}</th>
               {p.tiers.map((t) => (
-                <td key={t.name} className={cn("px-4 py-3.5 sm:px-5", light ? "text-ink" : "text-paper")}>{r.get(t) ?? "—"}</td>
+                <td key={t.name} className={cn("px-4 py-3.5 sm:px-5", light ? "text-ink" : "text-paper")}>{r.get(t) ?? "–"}</td>
               ))}
             </tr>
           ))}

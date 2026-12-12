@@ -27,7 +27,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       <article className="pb-20 pt-10 sm:pt-14">
         <div className="container-x">
           <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Case study", path: `/case-studies/${c.slug}/` }]} />
-          {c.sample && <PreviewTag className="mt-6">Case study layout preview — real, verified data only at launch</PreviewTag>}
+          {c.sample && <PreviewTag className="mt-6">Case study layout preview. Real, verified data only at launch</PreviewTag>}
           <p className="mt-6 text-[15px] text-muted">{c.industry} · {c.period}</p>
           <h1 className="mt-2 text-[clamp(2.4rem,1.6rem+3vw,4.4rem)] tracking-[-0.045em]">{c.client}</h1>
           <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-[24px] border border-line bg-line lg:grid-cols-4">

@@ -6,7 +6,7 @@ import { ProductBottle } from "@/components/visuals/Product";
 import { useInView } from "@/components/ui/useInView";
 import { cn } from "@/lib/cn";
 
-/* 01 — Performance: ad activity (bars) vs customer actions (line) */
+/* 01. Performance: ad activity (bars) vs customer actions (line) */
 export function PerformanceVisual() {
   const [ref, inView] = useInView<HTMLDivElement>();
   const ads = [30, 45, 40, 60, 55, 70, 65, 80, 75, 85];
@@ -34,7 +34,7 @@ export function PerformanceVisual() {
   );
 }
 
-/* 02 — Social: layered post previews */
+/* 02. Social: layered post previews */
 export function SocialVisual() {
   return (
     <div className="relative mx-auto mt-6 h-[230px] w-full max-w-[300px]" aria-hidden>
@@ -75,7 +75,7 @@ export function SocialVisual() {
   );
 }
 
-/* 03 — eCommerce: product + shop UI + order notification */
+/* 03. eCommerce: product + shop UI + order notification */
 export function EcommerceVisual() {
   return (
     <div className="relative mt-6 grid grid-cols-[1fr_auto] items-end gap-4" aria-hidden>
@@ -100,7 +100,7 @@ export function EcommerceVisual() {
   );
 }
 
-/* 04 — Lead generation: a working mini enquiry form (demo) */
+/* 04. Lead generation: a working mini enquiry form (demo) */
 export function LeadVisual() {
   const [sent, setSent] = useState(false);
   const [name, setName] = useState("");
@@ -142,7 +142,7 @@ export function LeadVisual() {
   );
 }
 
-/* 05 — Graphic design: art-directed collection (original illustrations) */
+/* 05. Graphic design: art-directed collection (original illustrations) */
 export function DesignVisual() {
   return (
     <div className="relative mt-6 grid h-[240px] grid-cols-6 grid-rows-2 gap-3 sm:h-[280px]" aria-hidden>
@@ -165,8 +165,8 @@ export function DesignVisual() {
       <div className="col-span-2 row-span-1 flex flex-col justify-between rounded-2xl bg-paper p-3.5 text-ink">
         <span className="size-5 rounded-md bg-ink" />
         <span>
-          <span className="block font-display text-[13px] font-bold">Your Name</span>
-          <span className="block text-[11px] text-ink-soft">Founder</span>
+          <span className="block font-display text-[13px] font-bold">Kopi House</span>
+          <span className="block text-[11px] text-ink-soft">Coffee roasters</span>
         </span>
       </div>
       {/* social ad */}
@@ -184,7 +184,7 @@ export function DesignVisual() {
   );
 }
 
-/* 06 — AI product visuals: before/after comparison slider */
+/* 06. AI product visuals: before/after comparison slider */
 export function CompareSlider() {
   const [v, setV] = useState(50);
   return (
@@ -221,7 +221,7 @@ export function CompareSlider() {
   );
 }
 
-/* 07 — Tracking: bars with a highlighted best performer, interactive */
+/* 07. Tracking: bars with a highlighted best performer, interactive */
 export function TrackingVisual() {
   const data = [
     { ad: "Ad A", v: 38 },
@@ -266,7 +266,7 @@ export function TrackingVisual() {
   );
 }
 
-/* 08 — Video: vertical preview with play control and timeline */
+/* 08. Video: vertical preview with play control and timeline */
 export function VideoVisual() {
   const [playing, setPlaying] = useState(false);
   const [t, setT] = useState(0);

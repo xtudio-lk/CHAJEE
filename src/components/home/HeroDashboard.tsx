@@ -128,7 +128,7 @@ export function HeroDashboard() {
             </div>
           </div>
           <p className="px-2 pb-1 pt-4 text-[13px] leading-snug text-muted sm:px-3">
-            <span className="text-body">{s.caption}</span> {s.footnote} Example only — not a client result, typical outcome or guarantee.
+            <span className="text-body">{s.caption}</span> {s.footnote} Example only. Not a client result, typical outcome or guarantee.
           </p>
         </div>
 

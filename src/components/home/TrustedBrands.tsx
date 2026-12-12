@@ -16,7 +16,7 @@ export function TrustedBrands() {
           <h2 id="brands-title" className="font-sans text-[15px] font-medium tracking-normal text-muted">
             Trusted by growing brands.
           </h2>
-          {placeholder && <PreviewTag>Logo files and permission pending — names shown as placeholders</PreviewTag>}
+          {placeholder && <PreviewTag>Logo files and permission pending. Names shown as placeholders</PreviewTag>}
         </div>
         {/* desktop/tablet: grid · mobile: slow marquee */}
         <ul className="mt-8 hidden grid-cols-4 gap-px overflow-hidden rounded-2xl border border-white/[0.06] bg-white/[0.06] md:grid lg:grid-cols-6">

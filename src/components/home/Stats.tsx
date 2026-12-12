@@ -22,7 +22,7 @@ export function Stats() {
 
         {visible.length > 0 && (
           <>
-            {visible.some((s) => !s.verified) && <PreviewTag className="mt-10">Figures from the brief — verify before publishing</PreviewTag>}
+            {visible.some((s) => !s.verified) && <PreviewTag className="mt-10">Figures from the brief. Verify before publishing</PreviewTag>}
             <div className="mt-6 grid gap-4 md:grid-cols-12 md:grid-rows-[auto_auto] lg:gap-5">
               {byId.brands && (
                 <article data-reveal className="on-light flex min-h-[260px] flex-col justify-between rounded-[28px] bg-paper p-7 text-ink md:col-span-7 md:row-span-2 md:min-h-[440px] lg:p-10">

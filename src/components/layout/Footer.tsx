@@ -57,7 +57,11 @@ export function Footer() {
       </div>
       <div className="border-t border-line">
         <div className="container-x flex flex-col gap-4 py-6 text-[14px] text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>© <Year /> CHAJEE. All rights reserved.</p>
+          <p>
+            © <Year /> CHAJEE. All rights reserved.
+            <span className="mx-2 text-line" aria-hidden>|</span>
+            Powered by <a className="text-paper hover:text-brand" href="https://xtudio.lk" rel="noopener">xtudio</a>
+          </p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {legal.map((l) => (
               <li key={l.href}><Link className="hover:text-paper" href={l.href}>{l.label}</Link></li>

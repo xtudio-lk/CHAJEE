@@ -1,11 +1,13 @@
-// Cloudflare Worker serving the static site build.
-// Build command (Cloudflare dashboard → Settings → Build): npm run build:preview
-// Deploy command: npx wrangler deploy
+// Cloudflare Worker: serves the static export in ./out and adds security headers (worker/index.js).
+// Build command: npm run build:preview   Deploy command: npx wrangler deploy
 {
   "name": "chajee",
   "compatibility_date": "2026-12-01",
+  "main": "worker/index.js",
   "assets": {
     "directory": "./out",
+    "binding": "ASSETS",
+    "run_worker_first": true,
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   }

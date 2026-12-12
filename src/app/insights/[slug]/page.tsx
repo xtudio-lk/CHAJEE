@@ -30,7 +30,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       <article className="pb-20 pt-10 sm:pt-14">
         <div className="container-x max-w-3xl">
           <Breadcrumbs items={[{ name: "Insights", path: "/insights/" }, { name: a.title, path: `/insights/${a.slug}/` }]} />
-          {a.sample && <PreviewTag className="mt-6">Article layout preview — not real content</PreviewTag>}
+          {a.sample && <PreviewTag className="mt-6">Article layout preview. Not real content</PreviewTag>}
           <header className="mt-6 text-center">
             <p className="text-[14px] font-semibold text-brand">{a.category}</p>
             <h1 className="mt-3 text-[clamp(2rem,1.5rem+2.2vw,3.4rem)] tracking-[-0.04em]">{a.title}</h1>

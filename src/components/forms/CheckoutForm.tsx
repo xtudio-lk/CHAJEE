@@ -181,8 +181,8 @@ export function CheckoutForm() {
         <fieldset className="rounded-[24px] border border-line p-6">
           <legend className="px-2 font-display text-[1.15rem] font-bold text-paper">Project brief</legend>
           <div className="mt-2 grid gap-5">
-            <Field id="requirements" label="What do you need?" required error={errors.requirements} hint="Product, offer, audience, sizes, deadlines — anything that helps.">
-              <textarea {...fieldProps("requirements", errors.requirements, "Product, offer, audience, sizes, deadlines — anything that helps.")} rows={5} />
+            <Field id="requirements" label="What do you need?" required error={errors.requirements} hint="Product, offer, audience, sizes, deadlines, anything that helps.">
+              <textarea {...fieldProps("requirements", errors.requirements, "Product, offer, audience, sizes, deadlines, anything that helps.")} rows={5} />
             </Field>
             <div className="grid gap-5 sm:grid-cols-2">
               <div>

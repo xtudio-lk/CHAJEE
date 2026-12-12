@@ -13,7 +13,7 @@ export function Work() {
       <div className="container-x">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <h2 id="work-title" className="text-h2" data-reveal>See our work.</h2>
-          {sample && <PreviewTag>Layout only — hidden until approved work is supplied</PreviewTag>}
+          {sample && <PreviewTag>Layout only. Hidden until approved work is supplied</PreviewTag>}
         </div>
       </div>
 

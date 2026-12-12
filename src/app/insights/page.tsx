@@ -46,7 +46,7 @@ export default function InsightsPage() {
       {featured && (
         <section className="pb-24" aria-label="Articles">
           <div className="container-x">
-            {empty && <PreviewTag className="mb-6">Layout preview — no articles published. Hidden in the public site.</PreviewTag>}
+            {empty && <PreviewTag className="mb-6">Layout preview. No articles published. Hidden in the public site.</PreviewTag>}
             <div className="flex flex-col gap-3 md:flex-row md:items-center">
               <label className="relative flex-1"><span className="sr-only">Search articles</span><input type="search" placeholder="Search articles" className="field" /></label>
               <div className="no-scrollbar flex gap-2 overflow-x-auto">

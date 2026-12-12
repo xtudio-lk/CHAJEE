@@ -12,6 +12,7 @@ export default function robots(): MetadataRoute.Robots {
         { userAgent: ["facebookexternalhit", "Facebot", "WhatsApp", "Twitterbot", "LinkedInBot", "Slackbot", "TelegramBot", "Discordbot"], allow: "/" },
         { userAgent: "*", disallow: "/" },
       ],
+      sitemap: new URL("/sitemap.xml", SITE_URL).toString(),
     };
   return {
     rules: { userAgent: "*", allow: "/", disallow: ["/checkout/", "/book-a-meeting/confirmation/"] },
